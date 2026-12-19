@@ -10,7 +10,9 @@ export function trackList(tracks, player, album) {
     const number = album ? i + 1 : track.trackNumber;
     if (number) {
       row.classList.add("numbered-song");
-      row.append(node("span", album ? "muted track-no" : "muted track-no mobile-only", String(number).padStart(2, "0")));
+      // Solo los álbumes llevan índice; las destacadas mantienen la fila sin número.
+      if (album) row.append(node("span", "muted track-no", String(number).padStart(2, "0")));
+      else row.classList.add("no-index");
     }
     const image = renderImage(album?.cover ?? track.cover);
     image.alt = '';

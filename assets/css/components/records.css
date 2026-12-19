@@ -94,13 +94,15 @@
     column-gap: clamp(.375rem, 2vw, .75rem);
     padding-block: .75rem;
   }
+  .records .record-list .numbered-song.no-index { grid-template-columns: clamp(2.25rem, 11vw, 3rem) minmax(0, 1fr) auto; }
   .records .mobile-only { display: block; }
   .numbered-song > .duration { display: none; }
   .numbered-song .track-info { min-width: 0; overflow-wrap: anywhere; }
   .numbered-song .track-info .duration { line-height: 1.4; margin-top: .15rem; }
   .numbered-song .track-info p { line-height: 1.3; }
+  .records .numbered-song .song-actions { grid-column: 4; }
+  .records .numbered-song.no-index .song-actions { grid-column: 3; }
   .records .numbered-song .song-actions {
-    grid-column: 4;
     margin: 0;
     gap: .5rem;
   }
