@@ -46,7 +46,7 @@ function createBuyHint(dialog, content) {
   hint.setAttribute('role', 'status');
   hint.setAttribute('aria-live', 'polite');
   hint.hidden = true;
-  const action = node('button', '', 'El enlace de venta de entradas está más abajo');
+  const action = node('button', '', 'Entradas más abajo');
   action.type = 'button';
   action.append(node('span', 'concert-hint-arrow', '↓'));
   action.lastChild.setAttribute('aria-hidden', 'true');
