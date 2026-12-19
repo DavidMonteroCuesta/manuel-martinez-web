@@ -13,10 +13,10 @@ export function albumCard(album) {
   card.append(node('p', 'kicker', album.date), node('h2', '', album.title),
     node('p', 'muted', album.description));
   const links = node('div', 'album-platforms');
-  // Mismo estilo para todas las plataformas; el icono sale del CSS según la clase.
+  // Enlaces de texto sencillos, como el resto de la web.
   for (const { label, url } of album.platforms) {
     if (officialUrl(url)) {
-      links.append(link(label, url, 'platform-button ' + (label === 'Spotify' ? 'platform-button--spotify' : 'platform-button--apple')));
+      links.append(link(label, url));
     }
   }
   card.append(links);

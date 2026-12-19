@@ -13,27 +13,20 @@ export function carousel(root, display, items, renderCover, select) {
   root.setAttribute('aria-label', 'Álbumes');
   const wrap = n => (n + count) % count;
 
-  function button(label, text, action) {
-    const b = node('button', 'record-control', text);
-    b.type = 'button';
-    b.setAttribute('aria-label', label);
-    b.addEventListener('click', action);
-    return b;
-  }
-
   const move = step => show(wrap(index + step), step);
-  const dots = items.map((item, i) => button('Ver ' + item.title, '', () => show(i, Math.sign(i - index))));
-  dots.forEach((dot, i) => { dot.classList.add('record-dot'); dot.title = items[i].title; });
-  const prev = button('Álbum anterior', '←', () => move(-1));
-  const next = button('Álbum siguiente', '→', () => move(1));
-  prev.classList.add('record-arrow');
-  next.classList.add('record-arrow');
-  controls.append(prev, ...dots, next, status);
-  // El escenario recibe foco para poder usar ← → sin pasar por los botones.
+  // Sin flechas ni puntos: se cambia deslizando (móvil) o pulsando una portada (escritorio).
   stage.tabIndex = 0;
   stage.setAttribute('role', 'group');
   stage.setAttribute('aria-label', 'Portadas de los álbumes. Usa las flechas del teclado para cambiar de álbum.');
   controls.hidden = count < 2;
+  if (count > 1) {
+    const hint = node('p', 'record-hint');
+    hint.setAttribute('aria-hidden', 'true');
+    hint.append(node('span', 'record-hint-touch', 'Desliza para cambiar de disco'),
+      node('span', 'record-hint-pointer', 'Pulsa una portada para cambiar de disco'));
+    controls.append(hint);
+  }
+  controls.append(status);
   display.append(stage, controls);
 
   function show(next, direction) {
@@ -41,7 +34,6 @@ export function carousel(root, display, items, renderCover, select) {
       status.textContent = items[next].title + ', ' + (next + 1) + ' de ' + count;
     }
     index = next;
-    dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
     const slots = count === 1 ? [0] : [-1, 0, 1];
     const css = getComputedStyle(stage);
     const gap = parseFloat(css.getPropertyValue('--offset')) * 100;
