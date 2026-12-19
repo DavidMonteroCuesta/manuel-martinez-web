@@ -13,8 +13,11 @@ export function albumCard(album) {
   card.append(node('p', 'kicker', album.date), node('h2', '', album.title),
     node('p', 'muted', album.description));
   const links = node('div', 'album-platforms');
+  // Botones visibles: Spotify relleno y el resto con contorno.
   for (const { label, url } of album.platforms) {
-    if (officialUrl(url)) links.append(link(label, url));
+    if (officialUrl(url)) {
+      links.append(link(label, url, label === 'Spotify' ? 'button button--compact' : 'button button--compact button--outline'));
+    }
   }
   card.append(links);
   return card;

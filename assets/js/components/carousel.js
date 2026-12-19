@@ -22,10 +22,17 @@ export function carousel(root, display, items, renderCover, select) {
   }
 
   const move = step => show(wrap(index + step), step);
-  const dots = items.map((item, i) => button(item.title, '', () => show(i, Math.sign(i - index))));
-  dots.forEach(dot => dot.classList.add('record-dot'));
-  controls.append(button('Álbum anterior', '←', () => move(-1)), ...dots,
-    button('Álbum siguiente', '→', () => move(1)), status);
+  const dots = items.map((item, i) => button('Ver ' + item.title, '', () => show(i, Math.sign(i - index))));
+  dots.forEach((dot, i) => { dot.classList.add('record-dot'); dot.title = items[i].title; });
+  const prev = button('Álbum anterior', '←', () => move(-1));
+  const next = button('Álbum siguiente', '→', () => move(1));
+  prev.classList.add('record-arrow');
+  next.classList.add('record-arrow');
+  controls.append(prev, ...dots, next, status);
+  // El escenario recibe foco para poder usar ← → sin pasar por los botones.
+  stage.tabIndex = 0;
+  stage.setAttribute('role', 'group');
+  stage.setAttribute('aria-label', 'Portadas de los álbumes. Usa las flechas del teclado para cambiar de álbum.');
   controls.hidden = count < 2;
   display.append(stage, controls);
 
@@ -36,16 +43,23 @@ export function carousel(root, display, items, renderCover, select) {
     index = next;
     dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
     const slots = count === 1 ? [0] : [-1, 0, 1];
+    const css = getComputedStyle(stage);
+    const gap = parseFloat(css.getPropertyValue('--offset')) * 100;
+    const side = parseFloat(css.getPropertyValue('--side'));
     stage.replaceChildren(...slots.map(offset => {
       const cover = renderCover(items[wrap(index + offset)]);
       cover.classList.add('record-art');
       cover.style.setProperty('--slot', offset);
-      if (offset) cover.setAttribute('aria-hidden', 'true');
+      if (offset) {
+        cover.setAttribute('aria-hidden', 'true');
+        // Pulsar una portada lateral la trae al centro.
+        cover.addEventListener('click', () => move(offset));
+      }
       if (direction && !reduced.matches) {
         const from = offset + direction;
         cover.animate([
-          { transform: 'translateX(' + from * 94 + '%) scale(' + (from ? .76 : 1) + ')' },
-          { transform: 'translateX(' + offset * 94 + '%) scale(' + (offset ? .76 : 1) + ')' }
+          { transform: 'translateX(' + from * gap + '%) scale(' + (from ? side : 1) + ')', opacity: from ? .5 : 1 },
+          { transform: 'translateX(' + offset * gap + '%) scale(' + (offset ? side : 1) + ')', opacity: offset ? .5 : 1 }
         ], { duration: 440, easing: 'ease-out' });
       }
       return cover;
