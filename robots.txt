@@ -1,3 +1,4 @@
-# Cada HTML indica noindex durante la edición provisional.
 User-agent: *
 Disallow:
+
+Sitemap: https://manuelmartinezoficial.es/sitemap.xml
