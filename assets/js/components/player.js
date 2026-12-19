@@ -21,7 +21,7 @@ export function playerManager(onChange) {
     const direct = link(platform, url);
     direct.setAttribute('aria-label', track.title + ' en ' + platform);
     direct.target = '_blank';
-    direct.rel = 'noopener';
+    direct.rel = 'noopener noreferrer';
     const panel = node('div', 'listen-panel');
     panel.id = 'listen-' + ++serial;
     const clip = node('div', 'listen-clip');
