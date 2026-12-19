@@ -1,0 +1,140 @@
+/* Superficie de apertura. Conserva la composición de carteles y destacados. */
+.concert-card--compact { position: relative; }
+.concert-open {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: transparent;
+  color: var(--accent);
+  border: 0;
+  padding: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.concert-open:focus-visible { outline-offset: 3px; }
+@media (hover: hover) {
+  .concert-card--compact:hover h3 { color: var(--accent); }
+}
+
+html:has(.concert-dialog[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+  scrollbar-gutter: stable;
+}
+html:has(.concert-dialog[open]) body { overflow: hidden; }
+
+.concert-dialog {
+  --clearance: clamp(.625rem, 3vw, 2rem);
+  --inset: clamp(1.15rem, 3.3vw, 2.8rem);
+  color: var(--text);
+  background: var(--header);
+  border: 1px solid #674530;
+  box-shadow: var(--shadow);
+  padding: 0;
+  margin: auto;
+  width: min(32rem, 100% - var(--clearance) * 2);
+  max-width: none;
+  max-height: calc(100vh - var(--clearance) * 2);
+  max-height: calc(100dvh - var(--clearance) * 2);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(.65rem);
+  transition: opacity .2s ease, transform .2s ease, overlay .2s allow-discrete, display .2s allow-discrete;
+}
+.concert-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+  transform: none;
+}
+.concert-dialog::backdrop {
+  background: #070604db;
+  opacity: 0;
+  transition: opacity .2s ease, overlay .2s allow-discrete, display .2s allow-discrete;
+}
+.concert-dialog[open]::backdrop { opacity: 1; }
+@starting-style {
+  .concert-dialog[open] { opacity: 0; transform: translateY(.65rem); }
+  .concert-dialog[open]::backdrop { opacity: 0; }
+}
+.concert-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: .6rem clamp(.8rem, 2.3vw, 1.65rem);
+  gap: var(--space-2);
+  background: var(--header);
+  border-block-end: var(--border);
+}
+.concert-bar img {
+  width: min(45%, 11rem);
+  height: auto;
+  mix-blend-mode: lighten;
+}
+.concert-bar button { gap: .45rem; }
+.concert-bar button .icon { color: var(--accent); }
+.concert-content {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: auto;
+  overscroll-behavior: contain;
+  outline-offset: -3px;
+  background: radial-gradient(ellipse at 98% 118%, #751f2080, transparent 56%), var(--canvas);
+}
+.concert-content:focus-visible { outline: 2px solid var(--accent); }
+.concert-art {
+  position: relative;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  background: #0a0808;
+}
+.concert-art img { width: 100%; height: auto; object-fit: contain; }
+.concert-info {
+  align-self: center;
+  padding: var(--inset);
+  min-width: 0;
+}
+.concert-info .kicker { margin-bottom: .65rem; }
+.concert-info h2 {
+  font-size: clamp(2.4rem, 8vw, 3.8rem);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.concert-region {
+  margin-top: .5rem;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.concert-facts, .concert-tickets {
+  display: grid;
+  gap: .8rem;
+  margin-top: clamp(1.2rem, 2vw, 1.65rem);
+  padding-top: clamp(1.2rem, 2vw, 1.65rem);
+  border-top: var(--border);
+  line-height: 1.45;
+}
+.concert-facts p, .concert-tickets p { margin: 0; }
+.concert-fact, .concert-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: .8rem;
+  font-size: clamp(1rem, 1.3vw, 1.1rem);
+}
+.concert-fact .icon, .concert-notice .icon {
+  margin-top: .1em;
+  color: var(--accent);
+  width: 1.3em;
+  height: 1.3em;
+}
+.concert-notice, .concert-availability { color: var(--accent-hover); font-weight: 600; }
+.concert-tickets .button { width: 100%; font-size: 1rem; text-align: center; }
+@media (min-width: 48rem) {
+  .concert-dialog { width: min(61rem, 100% - var(--clearance) * 2); }
+  .concert-content { grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); }
+  .concert-art img { max-height: 75dvh; }
+  .concert-info h2 { font-size: clamp(2.7rem, 5.3vw, 3.85rem); }
+}

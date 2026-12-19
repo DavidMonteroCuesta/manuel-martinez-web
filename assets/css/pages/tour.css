@@ -1,0 +1,117 @@
+.tour { padding-block: clamp(1.75rem, 3vw, 3.25rem) var(--section); }
+.tour-heading { margin-block-end: clamp(1.5rem, 2.5vw, 2.75rem); }
+.tour-heading .kicker { margin-bottom: var(--space-1); }
+.tour-heading h1 { font-size: clamp(3rem, 5.4vw, 5.5rem); letter-spacing: -.06em; }
+.tour-accessible { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+#past-title { font-size: clamp(2rem, 3.5vw, 3.5rem); margin-block-end: var(--space-4); }
+#upcoming-group:not([hidden]) + #past-group { margin-block-start: var(--section); }
+
+.tour-grid {
+  container-type: inline-size;
+  --columns: 1;
+  --gutter-posters: clamp(.625rem, 1.6vw, 1.5rem);
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gutter-posters);
+}
+.tour-grid > li {
+  display: grid;
+  min-inline-size: 0;
+  padding-bottom: var(--gutter-posters);
+}
+.tour-poster {
+  --unit: calc((100cqi - (var(--columns) - 1) * var(--gutter-posters)) / var(--columns) / 100);
+  --pad: clamp(.55rem, calc(5 * var(--unit)), 1.5rem);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  text-align: center;
+  align-items: center;
+  min-inline-size: 0;
+  border: 1px solid #674530;
+  background:
+    radial-gradient(ellipse 110% 50% at 50% 113%, #751f20, transparent 98%),
+    linear-gradient(#0a0808, #130e0d 62%, #260f0e);
+  padding: clamp(1rem, calc(7 * var(--unit)), 1.85rem) var(--pad);
+  transition: border-color var(--fast) var(--motion);
+}
+/* Compartir las líneas de cada fila, también al partir nombres y recintos. */
+@supports (grid-template-rows: subgrid) {
+  .tour-grid > li, .tour-poster {
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+  }
+}
+.poster-logo {
+  display: grid;
+  place-items: center;
+  margin-bottom: clamp(.9rem, calc(6 * var(--unit)), 1.6rem);
+}
+.poster-logo img { width: 75%; height: auto; mix-blend-mode: lighten; }
+.poster-location h3 {
+  font: clamp(1.5rem, calc(14 * var(--unit)), 3.25rem)/1.01 var(--display);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.poster-location .long-city { font-size: clamp(1.35rem, calc(11.6 * var(--unit)), 2.65rem); }
+.poster-region {
+  margin-top: .5rem;
+  color: var(--muted);
+  font-size: clamp(.875rem, calc(5 * var(--unit)), 1rem);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.tour-poster time {
+  display: grid;
+  gap: .45rem;
+  color: var(--accent);
+  margin: clamp(.9rem, calc(6.5 * var(--unit)), 1.6rem) 0 clamp(.75rem, calc(5 * var(--unit)), 1.2rem);
+}
+.poster-day {
+  font: clamp(1.125rem, calc(8.6 * var(--unit)), 2rem)/1.1 var(--display);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.poster-year {
+  display: flex;
+  gap: .7rem;
+  justify-content: center;
+  align-items: center;
+  font-size: .875rem;
+  line-height: 1.15;
+  font-weight: 650;
+  letter-spacing: .18em;
+  padding-left: .18em;
+}
+.poster-year::before, .poster-year::after {
+  content: '';
+  height: 1px;
+  width: 18%;
+  background: currentColor;
+  opacity: .55;
+}
+.poster-venue {
+  align-self: start;
+  font-size: clamp(.9rem, calc(5.75 * var(--unit)), 1.1rem);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.tour-poster .concert-status {
+  align-self: end;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  color: var(--accent-hover);
+  line-height: 1.4;
+}
+.tour-poster .button { max-width: 100%; }
+@media (hover: hover) {
+  .tour-poster:hover { border-color: var(--accent); }
+}
+@media (max-width: 35rem) {
+  .tour { width: calc(100% - 1.75rem); }
+}
+@media (min-width: 22.5rem) { .tour-grid { --columns: 2; } }
+@media (min-width: 48rem) { .tour-grid { --columns: 3; } }
+@media (min-width: 68rem) { .tour-grid { --columns: 4; } }

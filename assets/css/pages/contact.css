@@ -1,0 +1,104 @@
+.contact-list { margin-bottom: var(--section); }
+.contact-row:first-child { border-top: 0; }
+.contact-row h2 { text-wrap: balance; }
+.contact-row h2 + p { max-width: 46ch; }
+.representative h3 { color: var(--accent); font-size: clamp(1.55rem, 2.2vw, 2.2rem); text-wrap: balance; }
+.mcr-logo {
+  inline-size: min(65%, 15rem);
+  block-size: auto;
+  margin: var(--space-3) auto var(--space-1);
+}
+#contact-management {
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+#contact-management li { flex: 1 1 9.75rem; min-width: 0; }
+#contact-management .button {
+  inline-size: 100%;
+  min-block-size: 4rem;
+  padding: .5rem;
+  gap: .5rem;
+  font-size: 1rem;
+}
+#contact-management li:has(.contact-email) { flex-basis: 100%; }
+.contact-email {
+  display: flex;
+  align-items: center;
+  gap: clamp(.5rem, 3cqi, .75rem);
+  padding: .7rem clamp(.55rem, 3.3cqi, 1rem);
+  min-block-size: 3.25rem;
+  border: var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: clamp(var(--small), 4.6cqi, 1rem);
+  font-weight: 500;
+  line-height: 1.45;
+  text-decoration: none;
+  transition: background var(--fast) var(--motion), border-color var(--fast) var(--motion);
+}
+.contact-email .icon { color: var(--accent); }
+.contact-email span { min-inline-size: 0; overflow-wrap: anywhere; }
+.contact-email:is(:hover, :focus-visible) {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+}
+.call-button { text-align: left; }
+.phone-number { display: block; font-size: var(--small); font-weight: 600; }
+.manager-networks h4 {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--small);
+  font-weight: 600;
+  color: var(--muted);
+}
+#contact-management a { max-width: 100%; }
+#contact-management .icon {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.profile-list { display: grid; gap: var(--space-2); }
+.social-profile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: .9rem var(--space-3);
+  color: var(--text);
+  background: var(--surface);
+  text-decoration: none;
+  font-weight: 600;
+  border: var(--border);
+  transition: background var(--fast) var(--motion), border-color var(--fast) var(--motion);
+}
+.social-profile:is(:hover, :focus-visible) {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+}
+.social-profile .icon { margin-left: auto; color: var(--accent); }
+.network-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+}
+.network-icon img { width: 100%; height: auto; }
+.network-spotify { position: relative; overflow: hidden; border-radius: 50%; }
+.network-spotify img { position: absolute; inset: -51%; max-width: none; width: 202%; }
+@media (min-width: 48rem) {
+  .contact-row { column-gap: var(--space-5); }
+  .mcr-logo {
+    inline-size: clamp(17rem, 27vw, 24rem);
+    margin: var(--space-4) 0 0;
+    /* Alinea la tinta con el título, respetando el margen transparente del PNG. */
+    translate: -7.5% 0;
+  }
+  .profile-list { display: flex; flex-wrap: wrap; }
+  .profile-list li { flex: 1 1 12.5rem; }
+}

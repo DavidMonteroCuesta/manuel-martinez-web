@@ -1,0 +1,18 @@
+.editorial-intro, .album-empty-layout, .agenda-page > .split { align-items: center; }
+.editorial-intro .frame { --ratio: 4 / 3; }
+.editorial-list > section { border-block-start: var(--border); padding-block: var(--space-4); }
+.editorial-list p { max-inline-size: var(--reading); color: var(--muted); margin-block-start: var(--space-3); }
+.album-empty-layout .frame { --ratio: 1; }
+.contact-row {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+  border-block-start: var(--border);
+}
+.contact-row:last-child { border-block-end: var(--border); }
+.contact-row h2 { font-size: clamp(1.8rem, 3.2vw, 3.3rem); }
+.contact-row h2 + p { color: var(--muted); margin-block-start: .5rem; }
+.contact-row span + a { margin-inline-start: var(--space-1); }
+@media (min-width: 48rem) {
+  .contact-row { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; padding-block: var(--space-5); }
+}

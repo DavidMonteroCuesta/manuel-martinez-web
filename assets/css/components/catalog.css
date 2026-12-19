@@ -1,0 +1,112 @@
+.concert-list, .album-grid, .gallery-grid { display: grid; gap: var(--space-3); }
+ul.concert-list li + li { border-block-start: var(--border); padding-block-start: var(--space-3); }
+.concert-group { display: grid; gap: var(--space-5); margin-block-start: var(--space-6); }
+.agenda-page > .concert-group:first-of-type:not([hidden]) { margin-block-start: 0; }
+.concert-card {
+  display: grid;
+  align-items: center;
+  gap: var(--space-3);
+}
+.concert-card time {
+  display: grid;
+  color: var(--accent);
+  font-size: var(--small);
+  line-height: 1.3;
+}
+.concert-day { font: 2rem/1 var(--display); }
+.concert-date-label { text-transform: capitalize; }
+.concert-details { display: grid; gap: .15rem; }
+.concert-details p { margin: 0; }
+.concert-location { color: var(--muted); font-size: var(--small); }
+.concert-status { color: var(--muted); font-size: var(--small); }
+.concert-card--compact { grid-template-columns: minmax(4rem, auto) minmax(0, 1fr); }
+
+.album-grid { gap: var(--space-5); }
+.album-card { background: var(--surface); border: var(--border); }
+.album-card > .frame { --ratio: 1; }
+.album-copy { padding: clamp(1rem, 3vw, 2rem); }
+.album-copy h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+.album-copy > p { margin-block-start: var(--space-2); }
+.album-card details { border-block-start: var(--border); margin-block-start: var(--space-3); }
+.album-card summary { padding-block: .65rem; font-weight: 650; color: var(--accent); }
+.album-card ol { margin-block: var(--space-2) var(--space-3); padding-inline-start: var(--space-4); }
+.album-platforms { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); }
+
+.gallery-grid { margin-block-start: var(--space-5); }
+.gallery-link { display: block; text-decoration: none; }
+.gallery-link:hover { color: var(--accent); }
+.gallery-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: var(--tap);
+  padding-block: var(--space-1);
+  border-block-end: var(--border);
+}
+.gallery-label .icon { color: var(--accent); }
+.gallery-grid .frame img { transition: transform var(--fast) var(--motion); }
+@media (hover: hover) {
+  .gallery-link:hover img { transform: scale(1.025); }
+}
+
+.lightbox {
+  width: min(94vw, 68rem);
+  max-block-size: min(94dvh, 58rem);
+  padding: clamp(.55rem, 2vw, 1.25rem);
+  background: var(--canvas);
+  color: var(--text);
+  border: var(--border);
+  overflow: auto;
+}
+.lightbox::backdrop { background: #070604eb; }
+.lightbox-inner { display: grid; gap: var(--space-2); }
+.lightbox-close { justify-self: end; }
+.lightbox-image {
+  inline-size: 100%;
+  block-size: min(64vh, 48rem);
+  block-size: min(64dvh, 48rem);
+  object-fit: contain;
+}
+.lightbox-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+  font-size: var(--small);
+}
+.lightbox-controls button { min-inline-size: var(--tap); }
+body:has(.lightbox[open]) { overflow: hidden; }
+
+@media (min-width: 38rem) {
+  .gallery-grid, .album-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .concert-card:not(.concert-card--compact) {
+    grid-template-columns: minmax(5rem, .45fr) minmax(0, 1.2fr) minmax(0, .8fr);
+  }
+  .concert-action { justify-self: end; }
+}
+@media (min-width: 65rem) {
+  .gallery-grid, .album-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.album-card > a.frame, .song .frame { display: block; aspect-ratio: 1; }
+.album-card > .frame img, .song .frame img { object-fit: contain; }
+.artist-link { display: flex; margin-block-start: var(--space-4); }
+.featured { margin-block-start: var(--section); }
+.featured ul { margin-block-start: var(--space-5); }
+.song {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  align-items: center;
+  border-block-start: var(--border);
+  padding-block: var(--space-3);
+  gap: var(--space-3);
+}
+.song h3 { font-size: var(--lead); }
+.song-actions { display: flex; align-items: center; gap: var(--space-4); grid-column: 1 / -1; }
+.song-player { grid-column: 1 / -1; }
+.song-player iframe { display: block; width: 100%; height: 152px; border: 0; }
+@media (min-width: 42rem) {
+  .song { grid-template-columns: 5rem minmax(0, 1fr) auto; }
+  .song-actions { grid-column: auto; }
+}

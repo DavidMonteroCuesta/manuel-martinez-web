@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Media · Manuel Martínez</title>
+  <meta name="description" content="Galería de Manuel Martínez y espacio para fotografías, videoclips, directos y entrevistas oficiales.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#110f0e">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Manuel Martínez">
+  <meta property="og:title" content="Media · Manuel Martínez">
+  <meta property="og:description" content="Galería de Manuel Martínez y espacio para fotografías, videoclips, directos y entrevistas oficiales.">
+  <meta property="og:image" content="../assets/images/placeholder.webp">
+  <meta property="og:image:alt" content="Imagen provisional de un micrófono en un escenario oscuro">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <script type="module" src="../assets/js/main.js"></script>
+</head>
+<body data-page="media">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/images/logos/logo-manuel-horizontal.jpg" width="1600" height="379" alt="Manuel Martínez">
+      </a>
+      <button class="button button--outline button--compact menu-toggle" type="button" aria-expanded="false" aria-controls="navegacion">
+        Menú
+        <span data-menu-open><svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/icons/symbols.svg#menu"></use></svg></span>
+        <span data-menu-close><svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/icons/symbols.svg#close"></use></svg></span>
+      </button>
+      <nav class="site-nav" id="navegacion" aria-label="Navegación principal">
+        <ul role="list">
+          <li><a href="../index.html">Inicio</a></li>
+          <li><a href="../pages/biografia.html">Biografía</a></li>
+          <li><a href="../pages/discografia.html">Discografía</a></li>
+          <li><a href="../pages/conciertos.html">Gira 2027</a></li>
+          <li><a href="../pages/media.html" aria-current="page">Media</a></li>
+          <li><a href="../pages/contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <header class="interior-intro">
+    <div class="wrap">
+      <p class="kicker">Fotografía y vídeo</p>
+      <h1>Media</h1>
+      <p class="lead">Retratos, conciertos y material audiovisual de Manuel Martínez.</p>
+    </div>
+  </header>
+    <section class="section" aria-labelledby="galeria-title">
+      <div class="wrap">
+        <div class="heading-group">
+          <h2 id="galeria-title">Galería</h2>
+          <p id="gallery-note" class="muted">La galería utiliza una imagen provisional en cada categoría hasta que estén disponibles las fotografías oficiales.</p>
+        </div>
+        <ul class="gallery-grid" id="gallery" role="list">
+          <li>
+            <a class="gallery-link" href="../assets/images/placeholder.webp" data-gallery-item data-caption="Retratos · Imagen provisional">
+              <div class="frame" style="--position: 60% 48%"><img src="../assets/images/placeholder.webp" width="1536" height="1024" alt="Micrófono en un escenario oscuro" decoding="async" loading="lazy"></div>
+              <span class="gallery-label">Retratos <svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/icons/symbols.svg#plus"></use></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="gallery-link" href="../assets/images/placeholder.webp" data-gallery-item data-caption="Gira 2027 · Imagen provisional">
+              <div class="frame" style="--position: 74% 46%"><img src="../assets/images/placeholder.webp" width="1536" height="1024" alt="Micrófono en un escenario oscuro" decoding="async" loading="lazy"></div>
+              <span class="gallery-label">Conciertos <svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/icons/symbols.svg#plus"></use></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="gallery-link" href="../assets/images/placeholder.webp" data-gallery-item data-caption="Entre bastidores · Imagen provisional">
+              <div class="frame" style="--position: 88% 55%"><img src="../assets/images/placeholder.webp" width="1536" height="1024" alt="Micrófono en un escenario oscuro" decoding="async" loading="lazy"></div>
+              <span class="gallery-label">Entre bastidores <svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/icons/symbols.svg#plus"></use></svg></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="section paper" aria-labelledby="videos-title">
+      <div class="wrap split">
+        <div class="heading-group">
+          <h2 id="videos-title">Vídeos</h2>
+          <p class="lead">Videoclips, actuaciones en directo y entrevistas.</p>
+        </div>
+        <p class="muted" id="video-empty">Los enlaces oficiales se añadirán cuando estén disponibles.</p>
+        <ul class="video-list" id="video-list" role="list" hidden></ul>
+      </div>
+    </section>
+
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+      <div class="lightbox-inner">
+        <button class="button button--outline button--compact lightbox-close" type="button" data-lightbox-close autofocus>
+          Cerrar <svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/icons/symbols.svg#close"></use></svg>
+        </button>
+        <img class="lightbox-image" src="../assets/images/placeholder.webp" loading="lazy" decoding="async" width="1536" height="1024" alt="">
+        <div class="lightbox-controls">
+          <button class="button button--outline button--compact" type="button" data-lightbox-prev aria-label="Imagen anterior"><svg class="icon icon--back" aria-hidden="true" focusable="false"><use href="../assets/icons/symbols.svg#arrow"></use></svg></button>
+          <p id="lightbox-caption" aria-live="polite"></p>
+          <button class="button button--outline button--compact" type="button" data-lightbox-next aria-label="Imagen siguiente"><svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/icons/symbols.svg#arrow"></use></svg></button>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/images/logos/logo-manuel-horizontal.jpg" width="1600" height="379" alt="Manuel Martínez">
+      </a>
+      <div class="footer-links">
+        <a class="text-link" href="../pages/contacto.html">Contacto <svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/icons/symbols.svg#diagonal"></use></svg></a>
+      </div>
+      <p class="footer-note">Edición provisional · Manuel Martínez</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,152 @@
+.records { max-inline-size: 72rem; }
+.record-shelf, .record-display, .record-info { min-width: 0; }
+.record-shelf { display: grid; align-items: center; gap: var(--space-4); }
+.record-stage {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+}
+.record-art {
+  grid-area: 1 / 1;
+  --ratio: 1;
+  width: min(72%, 23rem);
+  transform: translateX(calc(var(--slot) * 94%));
+}
+.record-art[aria-hidden] { transform: translateX(calc(var(--slot) * 94%)) scale(.76); }
+.record-art img { object-fit: contain; }
+.record-controls {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: var(--space-3);
+}
+.record-control {
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  background: transparent;
+  border: 0;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0;
+  font-size: 1.55rem;
+}
+.record-control:hover { background: var(--surface-hover); }
+.record-dot::before { content: ''; width: .68rem; height: .68rem; border-radius: 50%; border: 1px solid; }
+.record-dot[aria-current=true]::before { background: currentColor; }
+.record-status { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+.record-info { display: grid; }
+.record-copy { grid-area: 1 / 1; visibility: hidden; align-self: center; }
+.record-copy.selected { visibility: visible; animation: reveal-record .35s ease; }
+@keyframes reveal-record { from { opacity: .4; translate: 8px; } }
+.record-copy h2 { font-size: clamp(2.4rem,4vw,4rem); margin-bottom: var(--space-3); }
+.record-copy .album-platforms { margin-top: var(--space-2); }
+.record-tracks, .record-group { margin-top: var(--space-6); }
+.records section:not(.record-shelf) > h2 {
+  font-size: clamp(1.9rem,3.2vw,3rem);
+  margin-bottom: var(--space-4);
+}
+.record-list.previous-list .song:not(.listening) { display: none; }
+.records .song {
+  position: relative;
+  grid-template-columns: 3rem minmax(0,1fr) auto;
+  gap: 0 var(--space-2);
+}
+.records .record-tracks .song { grid-template-columns: 1.35rem 3rem minmax(0,1fr) auto; }
+.records .song img { width: 100%; height: auto; aspect-ratio: 1; }
+.records .song h3 { line-height: 1.2; letter-spacing: -.015em; }
+.records .song p, .duration, .track-no { font-size: var(--small); }
+.duration, .track-no { font-variant-numeric: tabular-nums; }
+.records .song-actions { grid-column: 1/-1; margin-top: var(--space-2); gap: var(--space-3); }
+.records .song-actions button { min-width: 6rem; }
+.listen-panel {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows .24s ease, opacity .22s ease, margin .24s ease;
+}
+.listening .listen-panel { grid-template-rows: 1fr; opacity: 1; margin: var(--space-3) 0 var(--space-1); }
+.listen-clip { min-height: 0; overflow: hidden; border-radius: 12px; background: var(--canvas); color-scheme: normal; }
+.listen-clip iframe { display: block; width: 100%; border: 0; border-radius: 12px; background: transparent; }
+@media (min-width: 42rem) {
+  .records .song { grid-template-columns: 4rem minmax(0,1fr) auto auto; column-gap: var(--space-4); }
+  .records .record-tracks .song { grid-template-columns: 1.5rem 3.5rem minmax(0,1fr) auto auto; }
+  .records .song-actions { grid-column: auto; margin: 0; }
+}
+@media (min-width: 52rem) {
+  .record-shelf { grid-template-columns: 1.15fr 1fr; gap: clamp(2rem,4vw,4rem); }
+}
+.listen-clip:empty::after { content: ""; display: block; height: var(--last-height, 0); }
+.previous-list .listening::before {
+  content: "Escuchando · " attr(data-album);
+  grid-column: 1 / -1;
+  color: var(--accent);
+  font-size: var(--small);
+  margin-bottom: var(--space-2);
+}
+.record-tracks { display: flex; flex-direction: column; }
+.record-tracks .previous-list { order: -1; margin-bottom: var(--space-4); }
+
+.records .mobile-only { display: none; }
+
+@media (width < 42rem) {
+  .records .record-list .numbered-song {
+    grid-template-columns: 2ch clamp(2.25rem, 11vw, 3rem) minmax(0, 1fr) auto;
+    column-gap: clamp(.375rem, 2vw, .75rem);
+    padding-block: .75rem;
+  }
+  .records .mobile-only { display: block; }
+  .numbered-song > .duration { display: none; }
+  .numbered-song .track-info { min-width: 0; overflow-wrap: anywhere; }
+  .numbered-song .track-info .duration { line-height: 1.4; margin-top: .15rem; }
+  .numbered-song .track-info p { line-height: 1.3; }
+  .records .numbered-song .song-actions {
+    grid-column: 4;
+    margin: 0;
+    gap: .5rem;
+  }
+  .records .numbered-song .song-actions > * {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    font-size: 0;
+    gap: 0;
+    border-radius: 50%;
+  }
+  .numbered-song button::before {
+    content: "";
+    border-block: 8px solid transparent;
+    border-left: 13px solid currentColor;
+    margin-left: 3px;
+  }
+  .numbered-song button[aria-expanded=true]::before {
+    width: 21px;
+    height: 21px;
+    border: 0;
+    margin: 0;
+    background: linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+                linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+    transform: rotate(45deg);
+  }
+  .numbered-song .song-actions a::before {
+    content: "";
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+  }
+  /* Recurso original de Spotify con el margen negro de la guía de marca. */
+  .numbered-song a[href^="https://open.spotify.com/"]::before {
+    background: url("../../icons/spotify.svg") center / 202% no-repeat;
+  }
+  .numbered-song a[href^="https://music.apple.com/"]::before {
+    background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='white'/%3E%3Cpath d='M13 21V10L24 7V19M13 14L24 11' stroke='black' stroke-width='2' fill='none'/%3E%3Cellipse cx='10' cy='22' rx='4' ry='3'/%3E%3Cellipse cx='21' cy='20' rx='4' ry='3'/%3E%3C/svg%3E");
+  }
+}
