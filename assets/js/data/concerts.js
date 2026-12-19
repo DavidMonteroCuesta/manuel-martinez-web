@@ -29,9 +29,9 @@ export const concerts = [
   },
   {
     date: '2027-06-05', city: 'Fuengirola', province: 'Málaga', region: 'Andalucía',
-    venue: 'Marenostrum', time: '',
+    venue: 'Marenostrum Fuengirola · Escenario Fundación Unicaja', time: '16:00',
     published: true, poster: 'assets/images/carteles/20270605.webp',
-    ticketUrl: 'https://entradas.marenostrumfuengirola.es/fesetival-de-rock-marenostrum-fuengirola-05-jun-fuengirola-malaga-entradas-2027',
+    ticketUrl: 'https://marenostrumfuengirola.com/eventos/festival-de-rock-marenostrum-fuengirola/',
     status: ''
   },
   {

@@ -37,6 +37,57 @@ function concertDetails(concert, past) {
   return details;
 }
 
+// En móvil la compra queda bajo el cartel: si no se ve al abrir, un aviso discreto lo indica.
+const narrow = matchMedia('(width < 48rem)');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+function createBuyHint(dialog, content) {
+  const hint = node('div', 'concert-hint');
+  hint.setAttribute('role', 'status');
+  hint.setAttribute('aria-live', 'polite');
+  hint.hidden = true;
+  const action = node('button', '', 'El enlace de venta de entradas está más abajo');
+  action.type = 'button';
+  action.append(node('span', 'concert-hint-arrow', '↓'));
+  action.lastChild.setAttribute('aria-hidden', 'true');
+  hint.append(action);
+  dialog.append(hint);
+
+  let observer, timer, target;
+  function hide() {
+    clearTimeout(timer);
+    observer?.disconnect();
+    observer = null;
+    hint.hidden = true;
+  }
+  action.addEventListener('click', () => {
+    target?.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'center' });
+    hide();
+  });
+  // Si la persona ya está recorriendo la ficha, no hace falta insistir.
+  content.addEventListener('scroll', () => {
+    if (!hint.hidden && content.scrollTop > 24) hide();
+  }, { passive: true });
+
+  return {
+    watch(buy) {
+      hide();
+      target = buy;
+      if (!buy || !narrow.matches) return;
+      observer = new IntersectionObserver(([entry]) => {
+        if (entry.intersectionRatio >= 1) {
+          hide();
+        } else if (hint.hidden) {
+          hint.hidden = false;
+          timer = setTimeout(hide, 8000);
+        }
+      }, { root: content, threshold: 1 });
+      observer.observe(buy);
+    },
+    hide
+  };
+}
+
 // La agenda de Inicio y los dos listados de Gira reutilizan una instancia por página.
 function createConcertDialog() {
   const dialog = node('dialog', 'concert-dialog');
@@ -50,6 +101,7 @@ function createConcertDialog() {
   const content = node('div', 'concert-content');
   content.tabIndex = -1;
   dialog.append(bar, content);
+  const buyHint = createBuyHint(dialog, content);
   document.body.append(dialog);
 
   let opener;
@@ -63,6 +115,7 @@ function createConcertDialog() {
   });
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
+    buyHint.hide();
     if (opener.isConnected) {
       opener.focus({ preventScroll: true });
     } else {
@@ -95,6 +148,7 @@ function createConcertDialog() {
       content.replaceChildren(concertPoster(concert), concertDetails(concert, past));
       dialog.showModal();
       content.scrollTop = 0;
+      buyHint.watch(content.querySelector('.concert-tickets a'));
     },
     refresh(day) {
       if (!dialog.open || selected.date >= day) return;
