@@ -56,7 +56,6 @@
 .records .song p, .duration, .track-no { font-size: var(--small); }
 .duration, .track-no { font-variant-numeric: tabular-nums; }
 .records .song-actions { grid-column: 1/-1; margin-top: var(--space-2); gap: var(--space-3); }
-.records .song-actions button { min-width: 6rem; }
 .listen-panel {
   grid-column: 1/-1;
   display: grid;
@@ -105,47 +104,6 @@
     margin: 0;
     gap: .5rem;
   }
-  .records .numbered-song .song-actions > * {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    min-width: 44px;
-    height: 44px;
-    min-height: 44px;
-    padding: 0;
-    font-size: 0;
-    gap: 0;
-    border-radius: 50%;
-  }
-  .numbered-song button::before {
-    content: "";
-    border-block: 8px solid transparent;
-    border-left: 13px solid currentColor;
-    margin-left: 3px;
-  }
-  .numbered-song button[aria-expanded=true]::before {
-    width: 21px;
-    height: 21px;
-    border: 0;
-    margin: 0;
-    background: linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
-                linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
-    transform: rotate(45deg);
-  }
-  .numbered-song .song-actions a::before {
-    content: "";
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-  }
-  /* Recurso original de Spotify con el margen negro de la guía de marca. */
-  .numbered-song a[href^="https://open.spotify.com/"]::before {
-    background: url("../../icons/spotify.svg") center / 202% no-repeat;
-  }
-  .numbered-song a[href^="https://music.apple.com/"]::before {
-    background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='white'/%3E%3Cpath d='M13 21V10L24 7V19M13 14L24 11' stroke='black' stroke-width='2' fill='none'/%3E%3Cellipse cx='10' cy='22' rx='4' ry='3'/%3E%3Cellipse cx='21' cy='20' rx='4' ry='3'/%3E%3C/svg%3E");
-  }
 }
 
 .record-hint { margin: 0; color: var(--muted); font-size: var(--small); text-align: center; }
@@ -153,4 +111,47 @@
 @media (hover: hover) and (pointer: fine) {
   .record-hint-touch { display: none; }
   .record-hint-pointer { display: inline; }
+}
+
+/* Acciones de canción: mismos iconos (reproducir y plataforma) en móvil y escritorio. */
+.records .song-actions > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 0;
+  gap: 0;
+  border-radius: 50%;
+}
+.song-actions button::before {
+  content: "";
+  border-block: 8px solid transparent;
+  border-left: 13px solid currentColor;
+  margin-left: 3px;
+}
+.song-actions button[aria-expanded=true]::before {
+  width: 21px;
+  height: 21px;
+  border: 0;
+  margin: 0;
+  background: linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+              linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+  transform: rotate(45deg);
+}
+.song-actions a::before {
+  content: "";
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+/* Recurso original de Spotify con el margen negro de la guía de marca. */
+.song-actions a[href^="https://open.spotify.com/"]::before {
+  background: url("../../icons/spotify.svg") center / 202% no-repeat;
+}
+.song-actions a[href^="https://music.apple.com/"]::before {
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='white'/%3E%3Cpath d='M13 21V10L24 7V19M13 14L24 11' stroke='black' stroke-width='2' fill='none'/%3E%3Cellipse cx='10' cy='22' rx='4' ry='3'/%3E%3Cellipse cx='21' cy='20' rx='4' ry='3'/%3E%3C/svg%3E");
 }
