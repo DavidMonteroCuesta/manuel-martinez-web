@@ -13,10 +13,10 @@ export function albumCard(album) {
   card.append(node('p', 'kicker', album.date), node('h2', '', album.title),
     node('p', 'muted', album.description));
   const links = node('div', 'album-platforms');
-  // Botones visibles: Spotify relleno y el resto con contorno.
+  // Mismo estilo para todas las plataformas; el icono sale del CSS según la clase.
   for (const { label, url } of album.platforms) {
     if (officialUrl(url)) {
-      links.append(link(label, url, label === 'Spotify' ? 'button button--compact' : 'button button--compact button--outline'));
+      links.append(link(label, url, 'platform-button ' + (label === 'Spotify' ? 'platform-button--spotify' : 'platform-button--apple')));
     }
   }
   card.append(links);

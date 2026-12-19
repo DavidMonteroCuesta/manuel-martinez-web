@@ -64,7 +64,6 @@
 @keyframes reveal-record { from { opacity: .4; translate: 8px; } }
 .record-copy h2 { font-size: clamp(2.4rem,4vw,4rem); margin-bottom: var(--space-3); }
 .record-copy .album-platforms { margin-top: var(--space-3); gap: var(--space-2); }
-.album-platforms .button { flex: 1 1 8rem; max-inline-size: 12rem; }
 .record-tracks, .record-group { margin-top: var(--space-6); }
 .records section:not(.record-shelf) > h2 {
   font-size: clamp(1.9rem,3.2vw,3rem);
@@ -172,4 +171,40 @@
   .numbered-song a[href^="https://music.apple.com/"]::before {
     background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='white'/%3E%3Cpath d='M13 21V10L24 7V19M13 14L24 11' stroke='black' stroke-width='2' fill='none'/%3E%3Cellipse cx='10' cy='22' rx='4' ry='3'/%3E%3Cellipse cx='21' cy='20' rx='4' ry='3'/%3E%3C/svg%3E");
   }
+}
+
+/* Botones de plataforma: línea dorada fina, versalitas y icono propio. */
+.album-platforms .platform-button {
+  display: inline-flex;
+  flex: 1 1 9rem;
+  max-inline-size: 13rem;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-block-size: 3rem;
+  padding: .55rem 1.1rem;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font: 600 .8rem/1.2 var(--display);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color var(--fast) var(--motion), color var(--fast) var(--motion);
+}
+.platform-button::before {
+  content: "";
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: var(--glyph) center / contain no-repeat;
+  mask: var(--glyph) center / contain no-repeat;
+}
+.platform-button--spotify { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M6.5 9.5c3.6-1 7.4-.6 11 1.2M7.2 12.9c3-.8 6-.5 8.9 1M8 16c2.4-.6 4.7-.4 7 .8'/%3E%3C/svg%3E"); }
+.platform-button--apple { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 17V6l9-2v11M9 10l9-2'/%3E%3Ccircle cx='6.5' cy='17.5' r='2.5' fill='black'/%3E%3Ccircle cx='15.5' cy='15.5' r='2.5' fill='black'/%3E%3C/svg%3E"); }
+.platform-button:hover { background: var(--accent); color: var(--ink); }
+.platform-button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+@media (width < 24rem) {
+  .album-platforms .platform-button { flex-basis: 100%; max-inline-size: none; }
 }
