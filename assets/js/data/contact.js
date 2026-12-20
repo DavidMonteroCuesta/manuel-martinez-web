@@ -2,7 +2,7 @@
 const phone = '+34638027100';
 
 export const contact = {
-  name: 'Mónica Cuesta Ruiz',
+  name: 'Mónica Cuesta',
   phone,
   phoneLabel: '+34 638 027 100',
   whatsapp: phone,
