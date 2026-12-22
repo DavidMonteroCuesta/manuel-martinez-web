@@ -111,6 +111,7 @@
   .hero { align-items: center; }
   .hero-inner { padding-block: 4rem; }
   .hero h1 img { inline-size: clamp(20rem, 34vw, 32rem); }
+  .hero .lead { font-size: clamp(1.5rem, 2.1vw, 2rem); max-inline-size: 28ch; }
   .hero::after { background: linear-gradient(90deg, #12100f9c, #12100f18 69%), linear-gradient(0deg, #12100fcc, transparent 30%); }
   .hero-image { object-position: var(--position, center 37%); }
 }
