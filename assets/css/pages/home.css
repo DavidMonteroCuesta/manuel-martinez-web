@@ -34,7 +34,7 @@
 @media (max-width: 47.999rem) {
   .hero-image {
     height: clamp(23rem, 76vw, 28rem);
-    object-position: 79% 40%;
+    object-position: 45% 40%;
     mask-image: linear-gradient(black 52%, transparent 100%);
   }
 }

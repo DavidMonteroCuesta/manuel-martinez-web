@@ -4,7 +4,7 @@ export const albums = [
   {
     title: 'Las hojas de otoño',
     year: 2019,
-    description: 'Manuel Ibáñez produce estas diez canciones. El piano y la voz comparten el primer plano en «Así me siento», mientras que «Vencer tu miedo» cierra el disco con un riff de guitarra.',
+    description: 'El piano y la voz comparten el primer plano en «Así me siento», mientras que «Vencer tu miedo» cierra el disco con un riff de guitarra.',
     cover: { src: 'assets/images/las-hojas.jpg' },
     date: '31 de octubre de 2019',
     tracks: [
