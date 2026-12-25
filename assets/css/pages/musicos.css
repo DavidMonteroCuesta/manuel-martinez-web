@@ -1,0 +1,110 @@
+/* Ficha de cada músico: foto vertical y texto; alterna el lado en pantallas anchas. */
+.musicians { max-inline-size: 76rem; }
+
+.musician {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-block: clamp(2rem, 4vw, 4rem);
+  border-block-start: var(--border);
+}
+.musician:first-child { border-block-start: 0; padding-block-start: 0; }
+.musician:last-child { padding-block-end: 0; }
+
+.musician-photo { max-inline-size: 32rem; }
+
+.musician-copy h2 {
+  margin-block: .35rem var(--space-3);
+  font-size: clamp(2rem, 4.2vw, 3.6rem);
+  text-wrap: balance;
+}
+.musician-copy p:not(.kicker) {
+  max-inline-size: var(--reading);
+  color: var(--muted);
+  margin-block-start: var(--space-3);
+}
+
+@media (min-width: 56rem) {
+  .musician {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .musician--reverse { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .musician--reverse .musician-photo { order: 2; }
+  .musician-photo { max-inline-size: none; }
+}
+
+/* Fichas por desvelar: tarjeta oscura con halo giratorio, ecualizador y cuenta atrás. */
+.teaser-frame {
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  background: radial-gradient(circle at 50% 40%, #2a221c, #0e0c0b 72%);
+  box-shadow: inset 0 0 0 1px #45392e;
+}
+.teaser-halo {
+  position: absolute;
+  inset: -40%;
+  z-index: -1;
+  background: conic-gradient(from 0deg, transparent 0 55%, #e4b58055 75%, #f6cc9d88 80%, transparent 90%);
+  animation: teaser-spin 7s linear infinite;
+  filter: blur(18px);
+}
+.teaser-mark {
+  font-family: var(--display);
+  font-size: clamp(6rem, 18vw, 11rem);
+  line-height: 1;
+  color: #e4b580;
+  text-shadow: 0 0 2rem #e4b58088;
+  animation: teaser-pulse 2.6s ease-in-out infinite;
+}
+.teaser-bars {
+  position: absolute;
+  inset-inline: 12%;
+  inset-block-end: 9%;
+  block-size: 22%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4%;
+}
+.teaser-bars i {
+  flex: 1;
+  block-size: 100%;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(#e4b580, #76461e);
+  transform-origin: bottom;
+  animation: teaser-eq 1.1s ease-in-out infinite alternate;
+}
+.teaser-bars i:nth-child(3n)   { animation-duration: 1.5s; animation-delay: -.4s; }
+.teaser-bars i:nth-child(3n+1) { animation-duration: .9s;  animation-delay: -.7s; }
+.teaser-bars i:nth-child(4n)   { animation-duration: 1.3s; animation-delay: -.2s; }
+
+.countdown {
+  display: flex;
+  gap: var(--space-2);
+  margin-block-start: var(--space-4);
+}
+.countdown span {
+  display: grid;
+  justify-items: center;
+  min-inline-size: 4.5rem;
+  padding: .6rem .5rem .45rem;
+  border: 1px solid var(--paper-line);
+  border-radius: 8px;
+  background: #1d1712;
+  color: #f6efe5;
+}
+.countdown b {
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: #e4b580;
+}
+.countdown small { font-size: var(--small); color: #c9bfb3; }
+
+@keyframes teaser-spin { to { transform: rotate(360deg); } }
+@keyframes teaser-pulse { 50% { transform: scale(1.07); text-shadow: 0 0 3.2rem #f6cc9dcc; } }
+@keyframes teaser-eq { from { transform: scaleY(.15); } to { transform: scaleY(1); } }

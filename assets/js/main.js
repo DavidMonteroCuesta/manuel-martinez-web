@@ -13,6 +13,7 @@ const entries = {
   conciertos: () => import('./pages/agenda.js'),
   discografia: () => import('./pages/discography.js'),
   media: () => import('./pages/media.js'),
+  musicos: () => import('./pages/musicians.js'),
   contacto: () => import('./pages/contact.js')
 };
 
